@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0077B8">
+  <title>Wie heeft Pablo ontvoerd? - GO! Atheneum Heist</title>
+  <meta name="description" content="Los de puzzel op, ontmasker de ontvoerder van Pablo de alpaca en maak kans op een prijs op de opendeurdag van GO! Atheneum Heist.">
+  <link rel="icon" href="assets/school/objects/pablo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- bovenaan, altijd zichtbaar: kop + bord + bediening -->
+  <div id="top">
+    <header>
+      <img src="assets/logo.png" alt="GO! Atheneum Heist" class="logo">
+      <h1 id="title">Wie heeft Pablo ontvoerd?</h1>
+      <button id="btn-help" class="round" aria-label="Uitleg">?</button>
+    </header>
+
+    <div id="board-wrap">
+      <div id="board" role="grid" aria-label="Plattegrond van de school"></div>
+    </div>
+
+    <div id="toolbar">
+      <div id="strip" role="group" aria-label="Kies een leerling"></div>
+      <button id="mode" aria-pressed="false" aria-label="Notities (kruisjes zetten)" title="Notities">✏️</button>
+      <button id="btn-undo" class="round" aria-label="Ongedaan maken" title="Ongedaan maken">↶</button>
+    </div>
+    <div id="current" aria-live="polite"></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- daaronder: scrollen -->
+  <main>
+    <section class="card mission">
+      <h2>De opdracht</h2>
+      <p id="mission"></p>
+      <ul id="facts"></ul>
+      <details>
+        <summary>Het verhaal</summary>
+        <p id="story"></p>
+      </details>
+    </section>
+
+    <h2 class="list-title">De leerlingen <small id="progress"></small></h2>
+    <ul id="people"></ul>
+
+    <h2 class="list-title">Legende</h2>
+    <ul id="legend"></ul>
+
+    <button id="btn-reset" class="ghost">Opnieuw beginnen</button>
+    <footer>Een puzzel van <b>GO! Atheneum Heist</b> - dé school voor mens, natuur en wetenschap</footer>
+  </main>
+
+  <!-- uitleg -->
+  <dialog id="dlg-help" aria-labelledby="help-title">
+    <div class="step-body">
+      <div id="help-art" class="help-art"></div>
+      <h2 id="help-title"></h2>
+      <div id="help-text"></div>
+    </div>
+    <div class="dots" id="help-dots"></div>
+    <div class="dlg-buttons">
+      <button id="help-prev" class="ghost">Vorige</button>
+      <button id="help-next" class="primary">Volgende</button>
+    </div>
+  </dialog>
+
+  <!-- opgelost -->
+  <dialog id="dlg-win" aria-labelledby="win-title">
+    <div class="win-art"><img src="assets/school/objects/pablo.png" alt=""></div>
+    <h2 id="win-title">Opgelost! 🎉</h2>
+    <p id="win-text"></p>
+    <p>Nu weten we wie Pablo heeft meegenomen, zodat hij snel terug naar de weide kan! Vul nu het formulier in en maak kans op een <b>prijs</b> op onze opendeurdag.</p>
+    <a id="win-form" class="primary big" href="#" target="_blank" rel="noopener">Doe mee voor de prijs</a>
+    <p class="bedankt" id="win-note"></p>
+    <button id="win-close" class="ghost">Bekijk de puzzel nog eens</button>
+  </dialog>
+
+  <noscript><p class="card">Deze puzzel heeft JavaScript nodig.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
