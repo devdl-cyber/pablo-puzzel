@@ -35,7 +35,14 @@ Kopieer daarna:
 - `orcdoku/js/solver.js` en `orcdoku/js/clues.js` naar `js/`, als die veranderd zijn
 - nieuwe voorwerpen of vloeren uit `orcdoku/assets/school/`, plus `thema.json`
 
-## Online zetten
+## Online
+
+De puzzel staat op **https://pablo.atheneumheist.be** (GitHub Pages met een eigen domein).
+Het DNS van atheneumheist.be heeft een CNAME-record `pablo` -> `devdl-cyber.github.io`.
+Het bestand `CNAME` in deze map hoort daarbij: niet verwijderen.
+Het oude adres devdl-cyber.github.io/pablo-puzzel stuurt vanzelf door.
+
+## Online zetten (algemeen)
 
 1. **GitHub Pages:** zet deze map in een eigen repository en kies *Settings > Pages > Deploy from branch (main, / root)*.
 2. **Later op de schoolsite:** kopieer gewoon de hele map. Er is geen build-stap.
