@@ -373,7 +373,7 @@ const STAPPEN = () => [
       <li>Met ↶ maak je een zet ongedaan.</li></ul>` },
   { art: `<img src="${DIR}/objects/pablo.png" alt="">🕵️`, titel: "Ontmasker de ontvoerder",
     tekst: `<p>De ontvoerder was als <b>enige</b> bij Pablo ${kamerZin(puzzle.thief.room)}.</p>
-      <p>Zet iedereen op de juiste plek. Klopt alles, dan weet je wie het was en kan je meedoen voor een <b>prijs</b> op onze opendeurdag!</p>` },
+      <p>Zet iedereen op de juiste plek. Klopt alles, dan weet je wie het was en kan je meedoen voor een <b>prijs</b> op onze infoavond op 26 januari!</p>` },
 ];
 let stap = 0;
 function toonStap() {

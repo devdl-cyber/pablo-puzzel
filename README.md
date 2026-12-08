@@ -1,7 +1,7 @@
 # Wie heeft Pablo ontvoerd? - promopuzzel GO! Atheneum Heist
 
 Een logische puzzel voor op de gsm. Leerlingen scannen de QR-code op de folder, lossen de puzzel op
-en worden daarna naar het inschrijfformulier gestuurd om kans te maken op een prijs op de opendeurdag.
+en worden daarna naar het inschrijfformulier gestuurd om kans te maken op een prijs op de infoavond (26 januari).
 
 Het is een statische site (HTML, CSS, JavaScript), zonder server, database of cookies.
 De voortgang wordt alleen bewaard in de browser van de speler (localStorage).
