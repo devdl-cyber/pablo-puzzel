@@ -3,7 +3,8 @@
 // solver.js en clues.js zijn daar een kopie van.
 import { makeBoard, solve, findKiller, loadTheme, objectsOf, unaryOk, ruleOk } from "./solver.js";
 import { clueText, factText } from "./clues.js";
-import { FORM_URL, PUZZLE_FILE } from "./config.js";
+import { CODE_GEHEIM, PUZZLE_FILE } from "./config.js";
+import { sleutelUit, ontcijfer } from "./geheim.js";
 
 const $ = (id) => document.getElementById(id);
 const DIR = "assets/school";
@@ -322,15 +323,8 @@ function toonWinst() {
   const dief = findKiller(puzzle, solution, B);
   const kamer = kamerZin(puzzle.thief.room);
   $("win-text").innerHTML = `<b>${dief.name}</b> was als enige bij Pablo ${kamer}. <b>${dief.name}</b> is de ontvoerder!`;
-  const a = $("win-form");
-  if (FORM_URL) {
-    a.href = FORM_URL; a.removeAttribute("aria-disabled");
-    $("win-note").textContent = `Tip: het formulier vraagt wie de ontvoerder is. Het antwoord is ${dief.name}.`;
-  } else {
-    a.removeAttribute("href"); a.setAttribute("aria-disabled", "true");
-    a.textContent = "Formulier volgt binnenkort";
-    $("win-note").textContent = "";
-  }
+  // de code wordt pas hier ontcijferd, met de plekken van de speler (die kloppen nu)
+  $("win-code").textContent = ontcijfer(CODE_GEHEIM, sleutelUit(puzzle, state.pos));
   $("dlg-win").showModal();
 }
 
@@ -373,7 +367,7 @@ const STAPPEN = () => [
       <li>Met ↶ maak je een zet ongedaan.</li></ul>` },
   { art: `<img src="${DIR}/objects/pablo.png" alt="">🕵️`, titel: "Ontmasker de ontvoerder",
     tekst: `<p>De ontvoerder was als <b>enige</b> bij Pablo ${kamerZin(puzzle.thief.room)}.</p>
-      <p>Zet iedereen op de juiste plek. Klopt alles, dan weet je wie het was en kan je meedoen voor een <b>prijs</b> op onze infoavond op 26 januari!</p>` },
+      <p>Zet iedereen op de juiste plek. Klopt alles, dan weet je wie het was en krijg je een <b>geheime code</b>. Vul die in op je brochure en maak kans op een <b>prijs</b> op onze infoavond op 26 januari!</p>` },
 ];
 let stap = 0;
 function toonStap() {

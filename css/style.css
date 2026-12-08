@@ -289,4 +289,13 @@ dialog ul { padding-left: 20px; margin: 6px 0; }
 #dlg-win { text-align: center; }
 #dlg-win .win-art img { height: 110px; }
 #dlg-win .ghost { margin-top: 14px; }
-#dlg-win .bedankt { color: var(--grijs); font-size: 13px; }
+
+/* geheime code op het eindscherm */
+.code-uitleg { margin-bottom: 4px; }
+.geheime-code {
+  display: inline-block; margin: 0 auto 6px; padding: 10px 20px;
+  font: 900 clamp(26px, 9vw, 38px)/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .08em; color: var(--blauw-donker);
+  background: var(--groen-licht); border: 3px dashed var(--groen); border-radius: 14px;
+  user-select: all;
+}

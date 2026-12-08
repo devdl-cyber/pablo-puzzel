@@ -1,7 +1,7 @@
 # Wie heeft Pablo ontvoerd? - promopuzzel GO! Atheneum Heist
 
 Een logische puzzel voor op de gsm. Leerlingen scannen de QR-code op de folder, lossen de puzzel op
-en worden daarna naar het inschrijfformulier gestuurd om kans te maken op een prijs op de infoavond (26 januari).
+krijgen daarna een geheime code. Die vullen ze in op hun brochure om kans te maken op een prijs op de infoavond (26 januari).
 
 Het is een statische site (HTML, CSS, JavaScript), zonder server, database of cookies.
 De voortgang wordt alleen bewaard in de browser van de speler (localStorage).
@@ -11,7 +11,8 @@ De voortgang wordt alleen bewaard in de browser van de speler (localStorage).
 | Pad | Wat |
 |---|---|
 | `index.html`, `css/style.css`, `js/app.js` | de gsm-app (schoolkleuren #0077B8 en #7AC142) |
-| `js/config.js` | **link naar het formulier** (`FORM_URL`) en welke puzzel geladen wordt |
+| `js/config.js` | welke puzzel geladen wordt en de **versleutelde geheime code** (`CODE_GEHEIM`) |
+| `js/geheim.js`, `tools/code.mjs` | versleutelen en ontcijferen van de code |
 | `puzzle/pablo.json` | de puzzel |
 | `js/solver.js`, `js/clues.js` | kopie uit het orcdoku-project: de oplosser en de tekst van de aanwijzingen |
 | `assets/` | logo, vloeren, voorwerpen en portretten (alleen wat de puzzel gebruikt) |
@@ -42,9 +43,17 @@ Kopieer daarna:
 **QR-code:** laat de code naar een adres wijzen dat je zelf kunt doorsturen, bijvoorbeeld een pagina of korte link op de schoolsite.
 Zo blijft de folder werken wanneer de puzzel van GitHub naar de schoolsite verhuist.
 
-## Formulier
+## Geheime code
 
-Zet de link in `js/config.js`. Zolang `FORM_URL` leeg is, toont het eindscherm "Formulier volgt binnenkort".
+Wie de puzzel oplost, krijgt een geheime code om op de brochure te schrijven.
+De code staat **niet leesbaar** in de broncode. Hij is versleuteld met de oplossing van de puzzel,
+en de app ontcijfert hem pas wanneer alle leerlingen juist staan.
 
-**Tip:** laat het formulier vragen wie de ontvoerder is. Wie heeft gegokt of de puzzel niet heeft opgelost, valt zo af.
-Vraag zo weinig mogelijk gegevens: het gaat om minderjarigen.
+Nieuwe code, of een nieuwe puzzel (dan verandert de oplossing en dus de sleutel)?
+
+```
+node tools/code.mjs "NIEUWECODE"
+```
+
+Zet de uitvoer in `js/config.js` in plaats van de oude `CODE_GEHEIM`-regel.
+Zet de code zelf nooit in een bestand of commitboodschap: de repository is openbaar.
