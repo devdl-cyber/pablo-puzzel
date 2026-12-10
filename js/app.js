@@ -429,6 +429,7 @@ async function start() {
   $("win-close").addEventListener("click", () => $("dlg-win").close());
 
   startTeller();
+  if (state.solved) telOpgelost(); // ook wie eerder (of vóór de teller) oploste; 1x per toestel
   if (state.solved) toonWinst();
   else if (!localStorage.getItem("pablo-uitleg-gezien") && !new URLSearchParams(location.search).has("zonderuitleg")) openUitleg();
 }
