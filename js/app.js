@@ -5,6 +5,7 @@ import { makeBoard, solve, findKiller, loadTheme, objectsOf, unaryOk, ruleOk } f
 import { clueText, factText } from "./clues.js";
 import { CODE_GEHEIM, PUZZLE_FILE } from "./config.js";
 import { sleutelUit, ontcijfer } from "./geheim.js";
+import { startTeller, telOpgelost } from "./teller.js";
 
 const $ = (id) => document.getElementById(id);
 const DIR = "assets/school";
@@ -316,6 +317,7 @@ function check() {
       : `Iedereen staat op het bord, maar ${fout.length} leerlingen staan nog fout. Lees de aanwijzingen nog eens!`, 4500);
   }
   state.solved = true; gekozen = null; save(); render();
+  telOpgelost();
   setTimeout(toonWinst, 400);
 }
 
@@ -426,6 +428,7 @@ async function start() {
   $("dlg-help").addEventListener("close", () => { try { localStorage.setItem("pablo-uitleg-gezien", "1"); } catch { } });
   $("win-close").addEventListener("click", () => $("dlg-win").close());
 
+  startTeller();
   if (state.solved) toonWinst();
   else if (!localStorage.getItem("pablo-uitleg-gezien") && !new URLSearchParams(location.search).has("zonderuitleg")) openUitleg();
 }
